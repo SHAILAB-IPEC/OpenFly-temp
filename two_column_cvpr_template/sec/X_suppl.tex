@@ -1,0 +1,36 @@
+\clearpage
+\maketitlesupplementary
+\appendix
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\renewcommand{\theHequation}{S\arabic{equation}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+\section{Implementation Details}
+\label{app:impl}
+
+Document hyperparameters, dataset splits, and additional diagnostics complementing Section~\ref{sec:method} and Table~\ref{tab:main-results} in the main paper (see Table~\ref{tab:app-hyperparams}, Equation~\ref{eq:app-extra}, and related setup~\cite{vaswani2017attention}).
+
+\begin{equation}
+  \eta_t = \eta_0 \cos\!\left(\frac{\pi t}{2 T}\right).
+  \label{eq:app-extra}
+\end{equation}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{\textbf{Training hyperparameters.}}
+\label{tab:app-hyperparams}
+\begin{tabular}{@{}ll@{}}\toprule
+Hyperparameter & Value \\\midrule
+Optimizer & AdamW \\
+Learning rate & $1 \times 10^{-4}$ \\
+Batch size & 64 \\\bottomrule
+\end{tabular}
+\end{table}

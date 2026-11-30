@@ -1,0 +1,23 @@
+\section{Implementation Details}
+\label{app:impl}
+
+Document hyperparameters, dataset splits, and additional diagnostics here (see Table~\ref{tab:app-hyperparams} and Equation~\ref{eq:app-extra}).
+
+\begin{equation}
+  \eta_t = \eta_0 \cos\!\left(\frac{\pi t}{2 T}\right).
+  \label{eq:app-extra}
+\end{equation}
+
+\begin{table}[!htb]
+\centering\small
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{\textbf{Training hyperparameters.}}
+\label{tab:app-hyperparams}
+\begin{tabular}{@{}ll@{}}\toprule
+Hyperparameter & Value \\\midrule
+Optimizer & AdamW \\
+Learning rate & $1 \times 10^{-4}$ \\
+Batch size & 64 \\\bottomrule
+\end{tabular}
+\end{table}

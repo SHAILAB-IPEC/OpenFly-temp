@@ -1,0 +1,128 @@
+\pdfoutput=1
+% Two-Column Paper Template (CVPR-style + OpenFly Masthead, Main + Supplement in one file)
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+%%%%%%%%% PAPER TYPE  - UNCOMMENT ONE
+\usepackage[pagenumbers]{cvpr}   % Clean two-column camera-ready / arXiv style (with page numbers)
+% \usepackage{cvpr}              % Camera-ready version (no page numbers)
+% \usepackage[review]{cvpr}      % Double-blind review version (with line numbers)
+
+% Shared packages & math macros (loaded before hyperref)
+\input{preamble}
+\usepackage{tcolorbox}
+\usepackage{datetime}
+\newdateformat{monthyeardate}{\monthname[\THEMONTH] \THEYEAR}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+% ============================================================
+% 1. Paper Metadata & Project Links (EDIT HERE)
+% ============================================================
+\newcommand{\papertitlemultiline}{Your Paper Title:\\Subtitle Goes Here}
+\newcommand{\projectpageurl}{https://openfly.art/}
+\newcommand{\githuburl}{https://github.com/SHAILAB-IPEC/YOUR-REPO}
+\newcommand{\huggingfaceurl}{https://huggingface.co/datasets/IPEC-COMMUNITY/YOUR-DATASET}
+
+\def\paperID{*****}
+\def\confName{CVPR}
+\def\confYear{2027}
+
+% Used by \maketitlesupplementary
+\title{\papertitlemultiline}
+\author{}
+
+% ============================================================
+% 2. OpenFly Palette, Masthead & Link Pills
+% ============================================================
+\definecolor{openflynavy}{HTML}{0A1640}
+\definecolor{pillbg}{HTML}{F5F8FE}
+\definecolor{pillborder}{HTML}{CBD8EE}
+\definecolor{affilgray}{HTML}{4A5568}
+\definecolor{ruleblue}{HTML}{CBD6E8}
+
+\def\keye{\raisebox{-1.8pt}{\includegraphics[height=1.02em]{assets/openfly-logo-icon.png}}}
+\def\github{\raisebox{-1.8pt}{\includegraphics[height=1.02em]{assets/github-logo.pdf}}}
+\def\huggingface{\raisebox{-1.8pt}{\includegraphics[height=1.02em]{assets/hf-logo.pdf}}}
+
+\newcommand{\linkpill}[3]{%
+  \href{#2}{%
+    \tcbox[on line, boxsep=1.5pt, left=5pt, right=6pt, top=1.5pt, bottom=1.5pt,
+           colback=pillbg, colframe=pillborder, boxrule=0.55pt, arc=3.5pt]{%
+      #1\hspace{3.5pt}{\sffamily\fontsize{8.2}{10}\selectfont\bfseries\color{openflynavy}#3}%
+    }%
+  }%
+}
+
+\begin{document}
+
+\twocolumn[{%
+\renewcommand\twocolumn[1][]{#1}%
+% --- Page 1 OpenFly Masthead ---
+\vspace*{-26pt}%
+\noindent
+\begin{minipage}[b]{0.55\textwidth}
+  \includegraphics[height=18pt]{assets/openfly-logo-full.png}%
+\end{minipage}%
+\hfill
+\begin{minipage}[b]{0.42\textwidth}
+  \raggedleft
+  {\fontsize{8}{10}\selectfont\itshape\color{affilgray}\monthyeardate\today}%
+\end{minipage}\par
+\vspace{4pt}%
+\noindent{\color{ruleblue}\hrule height 0.7pt}\par
+\vspace{12pt}%
+% --- Title, Authors, Affiliations & Link Pills (EDIT HERE) ---
+\begin{center}
+  {\fontsize{15.5}{19.0}\selectfont\bfseries\color{openflynavy}%
+    \papertitlemultiline\par}%
+  \vspace{7pt}%
+  {\fontsize{10.0}{12.5}\selectfont\bfseries\color{black}%
+    First Author\textsuperscript{1,2,$\ast$}\hspace{0.85em}%
+    Second Author\textsuperscript{1,$\ast$}\hspace{0.85em}%
+    Third Author\textsuperscript{1}\hspace{0.85em}%
+    Senior Author\textsuperscript{1,$\dagger$}\par}%
+  \vspace{4pt}%
+  {\fontsize{8.5}{10.5}\selectfont\color{affilgray}%
+    \textsuperscript{1}Shanghai Artificial Intelligence Laboratory\hspace{1.0em}%
+    \textsuperscript{2}Partner University\\[1.5pt]%
+    {\fontsize{8.0}{10.0}\selectfont\textsuperscript{$\ast$}Equal contribution.\hspace{1.0em}\textsuperscript{$\dagger$}Corresponding author.}\par}%
+  \vspace{7pt}%
+  \linkpill{\keye}{\projectpageurl}{Project Page}\hspace{7pt}%
+  \linkpill{\github}{\githuburl}{GitHub}\hspace{7pt}%
+  \linkpill{\huggingface}{\huggingfaceurl}{Hugging Face}\par
+\end{center}%
+\vspace{4pt}%
+% --- Full-Width Teaser Figure (EDIT HERE) ---
+\begin{center}
+    \centering
+    \captionsetup{type=figure}
+    \includegraphics[width=0.99\textwidth]{figures/teaser_placeholder.pdf}\vspace{-3pt}
+    \captionof{figure}{\textbf{Overview of Your Framework.} Replace \texttt{figures/teaser\_placeholder.pdf} with your teaser figure:
+    \emph{(a)} input or data curation;
+    \emph{(b)} core model or benchmark design; and
+    \emph{(c)} key experimental or real-world deployment highlights.}
+    \label{fig:teaser}
+\end{center}%
+\vspace{2pt}%
+}]
+
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_method}
+\input{sec/4_experiments}
+\input{sec/5_conclusion}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{refs}
+}
+
+% ============================================================
+% Inline Supplementary Material (compiled into the same PDF)
+% ============================================================
+\input{sec/X_suppl}
+
+\end{document}

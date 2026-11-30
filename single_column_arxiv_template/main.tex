@@ -1,0 +1,187 @@
+\pdfoutput=1
+\documentclass[11pt, letterpaper, logo, onecolumn, numbering]{eorobotics}
+\bibliographystyle{colm2024_conference}
+
+% Natbib & link colors
+\usepackage[comma,authoryear,compress]{natbib}
+\definecolor{lightblue}{rgb}{0.22,0.45,0.70}
+\hypersetup{
+    colorlinks = true,
+    citecolor = {lightblue},
+    linkcolor = {lightblue},
+    urlcolor = {lightblue}
+}
+\usepackage{subcaption}
+
+% Shared packages & math macros
+\input{preamble}
+\captionsetup[table]{singlelinecheck=true}
+
+% Prevent narrow tables wrapped in \resizebox{\linewidth}{!} from upscaling in onecolumn mode.
+\makeatletter
+\let\tpl@orig@resizebox\resizebox
+\renewcommand{\resizebox}[3]{%
+  \sbox\z@{#3}%
+  \def\tpl@argw{#1}%
+  \def\tpl@exclam{!}%
+  \ifx\tpl@argw\tpl@exclam
+    \tpl@orig@resizebox{#1}{#2}{\usebox\z@}%
+  \else
+    \ifdim\wd\z@>#1\relax
+      \tpl@orig@resizebox{#1}{#2}{\usebox\z@}%
+    \else
+      \usebox\z@
+    \fi
+  \fi
+}
+\makeatother
+
+% ============================================================
+% 1. Paper Metadata & Project Links (EDIT HERE)
+% ============================================================
+\newcommand{\papertitle}{Your Paper Title: Subtitle Goes Here}
+\newcommand{\papertitlemultiline}{Your Paper Title:\\Subtitle Goes Here}
+\newcommand{\projectpageurl}{https://openfly.art/}
+\newcommand{\githuburl}{https://github.com/SHAILAB-IPEC/YOUR-REPO}
+\newcommand{\huggingfaceurl}{https://huggingface.co/datasets/IPEC-COMMUNITY/YOUR-DATASET}
+
+% ============================================================
+% 2. OpenFly Palette, Masthead, Link Pills & Abstract Card
+% ============================================================
+\definecolor{openflynavy}{HTML}{0A1640}
+\definecolor{openflyblue}{HTML}{1F4AD8}
+\definecolor{absbg}{HTML}{F4F7FD}
+\definecolor{absborder}{HTML}{C2D2EC}
+\definecolor{pillbg}{HTML}{F5F8FE}
+\definecolor{pillborder}{HTML}{CBD8EE}
+\definecolor{affilgray}{HTML}{4A5568}
+\definecolor{ruleblue}{HTML}{CBD6E8}
+
+\newcommand{\linkpill}[3]{%
+  \href{#2}{%
+    \tcbox[on line, boxsep=1.5pt, left=5pt, right=6pt, top=1.5pt, bottom=1.5pt,
+           colback=pillbg, colframe=pillborder, boxrule=0.55pt, arc=3.5pt]{%
+      #1\hspace{3.5pt}{\sffamily\fontsize{8.5}{10}\selectfont\bfseries\color{openflynavy}#3}%
+    }%
+  }%
+}
+
+\fancypagestyle{firststyle}{
+  \fancyhf{}
+  \fancyhead[L]{
+    \ifthenelse{\boolean{logo}}{
+      \includegraphics[height=19pt]{assets/openfly-logo-full.png}
+    }{}
+  }
+  \fancyhead[R]{
+    \ifdefined\paperurl
+    \if\relax\the\paperurl\relax \else
+      \href{\the\paperurl}{\urlheaderfont \itshape \the\paperurl}\\ \fi
+    \else \fi
+    {\fontsize{8}{10}\selectfont\itshape\color{affilgray}\monthyeardate\today}
+  }
+  \renewcommand{\headrulewidth}{0.7pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height \headrulewidth\hfill}}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\def\keye{\raisebox{-1.8pt}{\includegraphics[height=1.02em]{assets/openfly-logo-icon.png}}}
+\def\github{\raisebox{-1.8pt}{\includegraphics[height=1.02em]{assets/github-logo.pdf}}}
+\def\huggingface{\raisebox{-1.8pt}{\includegraphics[height=1.02em]{assets/hf-logo.pdf}}}
+
+\makeatletter
+\renewcommand{\maketitle}{\bgroup\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+  {\centering
+    \vspace*{-10pt}%
+    {\fontsize{18.2}{21.8}\selectfont\bfseries\color{openflynavy}%
+      \papertitlemultiline\par}%
+    \vspace{7pt}%
+    % --- Authors (EDIT HERE) ---
+    {\fontsize{10.0}{12.5}\selectfont\bfseries\color{black}%
+      First Author\textsuperscript{1,2,$\ast$}\hspace{0.85em}%
+      Second Author\textsuperscript{1,$\ast$}\hspace{0.85em}%
+      Third Author\textsuperscript{1}\hspace{0.85em}%
+      Senior Author\textsuperscript{1,$\dagger$}\par}%
+    \vspace{4pt}%
+    % --- Affiliations & Footnotes (EDIT HERE) ---
+    {\fontsize{8.2}{10.4}\selectfont\color{affilgray}%
+      \textsuperscript{1}Shanghai Artificial Intelligence Laboratory\hspace{1.0em}%
+      \textsuperscript{2}Partner University\\[1.5pt]%
+      {\fontsize{7.8}{10.0}\selectfont\textsuperscript{$\ast$}Equal contribution.\hspace{1.0em}\textsuperscript{$\dagger$}Corresponding author.}\par}%
+    \vspace{8pt}%
+    % --- Link Pills ---
+    \linkpill{\keye}{\projectpageurl}{Project Page}\hspace{8pt}%
+    \linkpill{\github}{\githuburl}{GitHub}\hspace{8pt}%
+    \linkpill{\huggingface}{\huggingfaceurl}{Hugging Face}\par
+  }%
+  \vspace{8pt}%
+  % --- Teaser Figure (EDIT HERE) ---
+  {\centering
+    \captionsetup{type=figure,skip=4pt,font={footnotesize},labelfont={bf}}%
+    \includegraphics[width=\textwidth]{figures/teaser_placeholder.pdf}%
+    \captionof{figure}{\color{affilgray}\textbf{\color{openflynavy}Overview of Your Framework.} Replace \texttt{figures/teaser\_placeholder.pdf} with your teaser figure:
+    \emph{(a)} input or data curation;
+    \emph{(b)} core model or benchmark design; and
+    \emph{(c)} key experimental or real-world deployment highlights.}%
+    \label{fig:teaser}\par
+  }%
+  \vspace{8pt}%
+  % --- Styled Abstract Card ---
+  \begin{tcolorbox}[
+    colback=absbg,
+    colframe=absbg,
+    boxrule=0pt,
+    arc=6pt,
+    boxsep=1.5pt,
+    left=13pt,
+    right=13pt,
+    top=8pt,
+    bottom=6pt,
+    before skip=0pt,
+    after skip=0pt
+  ]
+    {\centering\bfseries\color{openflynavy}\fontsize{10.5}{12.5}\selectfont Abstract\par\vspace{4.5pt}}%
+    {\linespread{1.05}\fontsize{9.3}{11.1}\color{black!90}\selectfont\theabstract\vspace{12pt}}%
+  \end{tcolorbox}
+  \egroup
+  \thispagestyle{firststyle}
+}
+\makeatother
+
+\title{\papertitle}
+\author{}
+
+\begin{document}
+\input{sec/0_abstract}
+\maketitle
+\clearpage
+
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_method}
+\input{sec/4_experiments}
+\input{sec/5_conclusion}
+
+\bibliography{refs}
+
+% ============================================================
+% 3. Inline Appendix / Supplementary Material
+% ============================================================
+\clearpage
+\appendix
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\renewcommand{\theHequation}{S\arabic{equation}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+\begin{center}
+  {\Large\bfseries Supplementary Material\par}
+  \vspace{0.6em}
+\end{center}
+\input{sec/X_appendix}
+
+\end{document}

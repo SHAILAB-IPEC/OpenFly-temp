@@ -1,0 +1,34 @@
+\section{Experiments}
+\label{sec:experiments}
+
+Present your evaluation setup, baselines, main comparisons (Table~\ref{tab:main-results}), and ablations (Table~\ref{tab:ablation}).
+
+\begin{table}[!htb]
+\centering\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{\textbf{Main benchmark comparison across all evaluation splits.} Bold indicates the best result per metric; arrows indicate whether higher ($\uparrow$) or lower ($\downarrow$) is better.}
+\label{tab:main-results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}\toprule
+Method & Metric A $\uparrow$ & Metric B $\uparrow$ & Latency (ms) $\downarrow$ & Success (\%) $\uparrow$ \\\midrule
+Baseline 1 & 0.421 & 0.310 & 185 & 48.2 \\
+Baseline 2 & 0.518 & 0.394 & 142 & 56.7 \\
+\textbf{Ours} & \textbf{0.734} & \textbf{0.612} & \textbf{89} & \textbf{84.5} \\\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!htb]
+\centering\small
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{\textbf{Component ablation study.}}
+\label{tab:ablation}
+\begin{tabular}{@{}ccrr@{}}\toprule
+Module A & Module B & Metric A $\uparrow$ & Success (\%) $\uparrow$ \\\midrule
+$\checkmark$ & --- & 0.612 & 69.0 \\
+--- & $\checkmark$ & 0.584 & 64.5 \\
+$\checkmark$ & $\checkmark$ & \textbf{0.734} & \textbf{84.5} \\\bottomrule
+\end{tabular}
+\end{table}
